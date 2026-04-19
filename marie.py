@@ -1,6 +1,6 @@
 # ============================================================================================= #
 # FUNÇÃO QUE VALIDA AS ENTRADAS
-def validar_entradas(op, end):
+def entradas_validas(op, end):
     # VERIFICA SE O TAMANHO DA INSTRUÇÃO E ENDEREÇO ESTÃO CORRETOS
     if len(op) != 4 or len(end) < 12:
             print("Entrada invalida\n")
@@ -99,8 +99,11 @@ def printar(saidas):
 # ============================================================================================= #
 # FUNÇÃO PRINCIPAL QUE LÊ O ARQUIVO DE ENTRADA, CHAMA AS FUNÇÕES DE VALIDAÇÃO, CONVERSÃO E IMPRESSÃO
 def main():
-    # ABRE O ARQUIVO DE ENTRADA E LÊ O CONTEÚDO
+
+    
+    # ABRE O ARQUIVO DE ENTRADA COM CODIFICADO EM UTF-8
     with open("entrada.txt", "r", encoding="utf-8") as arquivo:
+        # TODAS AS LINHAS DO ARQUIVO DE ENTRADA SÃO ARMAZENADOS NA VARIAVEL CONTEUDO
         conteudo = arquivo.readlines()
     
     saidas = []
@@ -109,18 +112,18 @@ def main():
     for i in range(len(conteudo)):
         op, end = map(str, conteudo[i].split())
         
-        # CHAMA A FUNÇÃO DE VALIDAÇÃO DAS ENTRADAS, SE ALGUMA ENTRADA FOR INVÁLIDA, O PROGRAMA É ENCERRADO
-        if(validar_entradas(op, end) == False):
+        # INSTÂNCIA A FUNÇÃO DE VALIDAÇÃO DAS ENTRADAS, SE ALGUMA ENTRADA FOR INVÁLIDA, O PROGRAMA É ENCERRADO
+        if(entradas_validas(op, end) == False):
             return 1
-        
-        # CHAMA AS FUNÇÕES DE CONVERSÃO DAS INSTRUÇÕES E ENDEREÇOS
+      
+        # INSTÂNCIA AS FUNÇÕES DE CONVERSÃO DAS INSTRUÇÕES E ENDEREÇOS
         end_formatado = converter_endereco(end)
         op_formatado = converter_operacao(op)
         
         # ADICIONA A INSTRUÇÃO E O ENDEREÇO CONVERTIDOS À LISTA DE SAÍDA
         saidas.append(f"{op_formatado} {end_formatado}")
     
-    # CHAMA A FUNÇÃO DE IMPRESSÃO DAS INSTRUÇÕES E ENDEREÇOS CONVERTIDOS NO ARQUIVO DE SAÍDA
+    # INSTÂNCIA A FUNÇÃO DE IMPRESSÃO DAS INSTRUÇÕES E ENDEREÇOS CONVERTIDOS, NO ARQUIVO DE SAÍDA
     printar(saidas)
     
     return 0
