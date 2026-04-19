@@ -1,80 +1,126 @@
-def conv_bin(end):
+# ============================================================================================= #
+# FUNÇÃO QUE VALIDA AS ENTRADAS
+def validar_entradas(op, end):
+    # VERIFICA SE O TAMANHO DA INSTRUÇÃO E ENDEREÇO ESTÃO CORRETOS
+    if len(op) != 4 or len(end) < 12:
+            print("Entrada invalida\n")
+            return False
+    
+    # VERIFICA SE OS CARACTERES DA INSTRUÇÃO SÃO VÁLIDOS
+    for x in op:
+        if x not in "01":
+            print("Entrada invalida\n")
+            return False
+    
+    # VERIFICA SE OS CARACTERES DO ENDEREÇO SÃO VÁLIDOS
+    for y in end:
+        if y not in "01":
+            print("Entrada invalida\n")
+            return False
+    
+    return True
+
+# ============================================================================================= #
+# FUNÇÃO QUE CONVERTE O ENDEREÇO BINÁRIO PARA DECIMAL
+def converter_endereco(end):
     end_formatado = 0
     j = 0
 
+    # PERCORRE O ENDEREÇO DE TRÁS PARA FRENTE, CONVERTENDO CADA BIT PARA DECIMAL E SOMANDO AO RESULTADO FINAL
     for i in range(len(end) - 1, -1, -1):
         if end[i] == "1":
-            end_formatado = end_formatado + 2 ** j
+            end_formatado += 2 ** j
         j = j + 1
     
     return end_formatado
 
-def bin2function(entrada):
-    
-    end_formatado = conv_bin(end)
+# ============================================================================================= #
+# FUNÇÃO QUE CONVERTE A INSTRUÇÃO BINÁRIA PARA SEU NOME CORRESPONDENTE
+def converter_operacao(op):
+    op_formatado = ""
 
-    op = ""
-
-    match x:
+    # UTILIZA UM MATCH CASE PARA CONVERTER A INSTRUÇÃO BINÁRIA PARA SEU NOME CORRESPONDENTE
+    match op:
         case "0000":
-            op = "Jns"
+            op_formatado = "Jns"
         case "0001":
-            op = "Load"
+            op_formatado = "Load"
         case "0010":
-            op = "Store"
+            op_formatado = "Store"
         case "0011":
-            op = "Add"
+            op_formatado = "Add"
         case "0100":
-            op = "Sub"
+            op_formatado = "Sub"
         case "0101":
-            op = "Input"
+            op_formatado = "Input"
         case "0110":
-            op = "Output"
+            op_formatado = "Output"
         case "0111":
-            op = "Halt"
+            op_formatado = "Halt"
         case "1000":
-            op = "Skipcond"
+            op_formatado = "Skipcond"
         case "1001":
-            op = "Jump"
+            op_formatado = "Jump"
         case "1010":
-            op = "Clear"
+            op_formatado = "Clear"
         case "1011":
-            op = "Addl"
+            op_formatado = "Addl"
         case "1100":
-            op = "Jumpl"
+            op_formatado = "Jumpl"
         case "1101":
-            op = "Loadl"
+            op_formatado = "Loadl"
         case "1110":
-            op = "Storel"
-        case _:
-            op = "invalido"
+            op_formatado = "Storel"
 
-    return 
+    return op_formatado
 
-def printar(op, end):
-
-    if op == "invalido":
-        print("entrada invalida\n")
-        return
+# ============================================================================================= #
+# FUNÇÃO QUE IMPRIME NO ARQUIVO DE SAÍDA AS INSTRUÇÕES E OS ENDEREÇOS CONVERTIDOS
+def printar(saidas):
+    # ABRE O ARQUIVO DE SAÍDA E ESCREVE AS INSTRUÇÕES E ENDEREÇOS CONVERTIDOS
+    with open("saida.txt", "w", encoding="utf-8") as arquivo:
+        arquivo.write(f"Instrucoes:\n")
+        
+        # PERCORRE A LISTA DE CONVERTIDA E ESCREVE AS INSTRUÇÕES NO ARQUIVO DE SAÍDA
+        for i in range(len(saidas)):
+            op = saidas[i].split()[0]
+            arquivo.write(f"{op}\n")
+        
+        arquivo.write(f"\nEnderecos acessados:\n")
+        # PERCORRE A LISTA DE CONVERTIDA E ESCREVE OS ENDEREÇOS NO ARQUIVO DE SAÍDA
+        for j in range(len(saidas)):
+            end = saidas[j].split()[1]
+            arquivo.write(f"{end}\n")
     
-    print(f"Instrucoes:\n\n{op}\n\nEnderecos acessados:\n\n{end}\n")
     return
 
+# ============================================================================================= #
+# FUNÇÃO PRINCIPAL QUE LÊ O ARQUIVO DE ENTRADA, CHAMA AS FUNÇÕES DE VALIDAÇÃO, CONVERSÃO E IMPRESSÃO
 def main():
+    # ABRE O ARQUIVO DE ENTRADA E LÊ O CONTEÚDO
     with open("entrada.txt", "r", encoding="utf-8") as arquivo:
         conteudo = arquivo.readlines()
-        linhas = len(conteudo)
-        print(conteudo)
-        print(linhas)
-
-    for i in range(len(conteudo)):
-        if conteudo[i] contain
-        result = []
-        bin2function(conteudo)
-        x, end = map(str, conteudo.split())
     
-    printar(op, end_formatado)
+    saidas = []
+
+    # PERCORRE O CONTEÚDO DO ARQUIVO DE ENTRADA
+    for i in range(len(conteudo)):
+        op, end = map(str, conteudo[i].split())
         
+        # CHAMA A FUNÇÃO DE VALIDAÇÃO DAS ENTRADAS, SE ALGUMA ENTRADA FOR INVÁLIDA, O PROGRAMA É ENCERRADO
+        if(validar_entradas(op, end) == False):
+            return 1
+        
+        # CHAMA AS FUNÇÕES DE CONVERSÃO DAS INSTRUÇÕES E ENDEREÇOS
+        end_formatado = converter_endereco(end)
+        op_formatado = converter_operacao(op)
+        
+        # ADICIONA A INSTRUÇÃO E O ENDEREÇO CONVERTIDOS À LISTA DE SAÍDA
+        saidas.append(f"{op_formatado} {end_formatado}")
+    
+    # CHAMA A FUNÇÃO DE IMPRESSÃO DAS INSTRUÇÕES E ENDEREÇOS CONVERTIDOS NO ARQUIVO DE SAÍDA
+    printar(saidas)
+    
     return 0
 
 main()

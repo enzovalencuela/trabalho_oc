@@ -1,0 +1,9 @@
+Instrucoes:
+Add
+Sub
+Store
+
+Enderecos acessados:
+50
+10
+20
