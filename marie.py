@@ -92,6 +92,8 @@ def printar(saidas):
             end = saidas[j].split()[1]
             arquivo.write(f"{end}\n")
     
+    print("Saida gerada com sucesso!\n")
+    
     return
 
 # ============================================================================================= #
