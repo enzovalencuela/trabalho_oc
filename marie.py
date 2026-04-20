@@ -2,7 +2,7 @@
 # FUNÇÃO QUE VALIDA AS ENTRADAS
 def entradas_validas(op, end):
     # VERIFICA SE O TAMANHO DA INSTRUÇÃO E ENDEREÇO ESTÃO CORRETOS
-    if len(op) != 4 or len(end) < 12:
+    if len(op) != 4 or len(end) != 12:
             print("Entrada invalida\n")
             return False
     
